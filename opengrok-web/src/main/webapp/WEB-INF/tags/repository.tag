@@ -16,7 +16,7 @@ information: Portions Copyright [yyyy] [name of copyright owner]
 
 CDDL HEADER END
 
-Copyright (c) 2019, Oracle and/or its affiliates. All rights reserved.
+Copyright (c) 2019, 2026, Oracle and/or its affiliates. All rights reserved.
 Portions Copyright (c) 2019, Krystof Tulinger <k.tulinger@seznam.cz>.
 --%>
 <%@ tag import="org.apache.commons.lang3.ObjectUtils" %>
@@ -62,7 +62,7 @@ Portions Copyright (c) 2019, Krystof Tulinger <k.tulinger@seznam.cz>.
             ${Util.htmlize(name)}
         </a>
 
-        <c:set var="messages" value="${MessagesUtils.messagesToJson(project)}"/>
+        <% jspContext.setAttribute("messages", MessagesUtils.messagesToJson(project)); %>
         <c:if test="${not empty messages}">
             <span class="note-${MessagesUtils.getMessageLevel(project.getName())} important-note important-note-rounded"
                   data-messages='${messages}'>!</span>
